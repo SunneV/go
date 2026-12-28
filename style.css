@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  color: #f9f4e9;
+  background: #080f18;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background: radial-gradient(ellipse at 68% 12%, #17324a 0%, transparent 68%);
+}
+main { width: min(35rem, 86vw); padding: 2rem 0 }
+p { color: #ffcf82; font-size: .85rem; font-weight: 720; letter-spacing: .15em }
+h1 { margin: .4rem 0 1.3rem; font-size: clamp(2.2rem, 7vw, 3.8rem); line-height: 1.03; letter-spacing: -.045em }
+h1 a { text-decoration: underline; text-decoration-color: #ffcf82; text-underline-offset: .15em }
+a { color: inherit; text-decoration: none }
+nav a { display: grid; padding: 1rem 0; border-top: 1px solid #ffffff36 }
+strong { font-size: 1.2rem }
+span { color: #b6ccdf }
+a:is(:hover, :focus-visible) { color: #ffcf82 }
