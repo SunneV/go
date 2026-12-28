@@ -10,9 +10,12 @@ function openDestination() {
     const params = new URLSearchParams({
       e: 'true',
       p: event,
-      t: target.textContent.trim(),
-      q: event.startsWith('yt-starfield-') ? 'utm_campaign=starfield-command&utm_source=youtube' : 'utm_campaign=eteru-vfx&utm_source=youtube'
+      t: target.textContent.trim()
     })
+    if (event.startsWith('yt-')) {
+      const campaign = event.startsWith('yt-starfield-') ? 'starfield-command' : 'eteru-vfx'
+      params.set('q', 'utm_campaign='+campaign+'&utm_source=youtube')
+    }
     fetch('https://sunnev.goatcounter.com/count?' + params, {
       method: 'GET', keepalive: true, mode: 'no-cors', redirect: 'error',
       cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'

@@ -22,3 +22,9 @@ The [link dashboard](https://sunnev.github.io/go/) reads the public count of eac
 An explicit zero for a new event counts as zero. A dash marks an unavailable number. Totals only include available readings. [GoatCounter can cache a reading for up to four hours](https://www.goatcounter.com/help/visitor-counter). These are counted opens, not verified unique people.
 
 The Eteru emblem and Starfield illustration come from [Eteru VFX](https://github.com/SunneV/Eteru-ThreeJS-VFX). Nunito and Bree Serif are served locally with their licenses under `vendor/`.
+
+## Creating links in Eteru Social
+
+The local owner panel can add a public Eteru VFX destination or its source repository. It checks for an existing link, shows the exact public fields and requires confirmation. A single commit adds one entry to `routes.js` and the matching static page using `redirect.template`. The catalog is parsed as data. The shared `link-policy.json` lists public VFX controls and reserved paths. The panel checks the published files before offering a new link for copying.
+
+A new link uses the event `go-<slug>`. Only the original YouTube links identify their campaign as YouTube. The public directory has no editing endpoints or account access.
