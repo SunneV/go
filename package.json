@@ -1,0 +1,9 @@
+{
+  "name": "eteru-go",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node build.mjs --check && node --test",
+    "build": "node build.mjs"
+  }
+}

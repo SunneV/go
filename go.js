@@ -2,16 +2,16 @@
 function openDestination() {
   const target = document.getElementById('target')
   try {
-    const route = /^\/go\/(games|fly|shield|rail)\/?$/.exec(location.pathname)
-    if (location.origin !== 'https://sunnev.github.io' || !route) return
+    const {event} = target.dataset
+    if (location.origin !== 'https://sunnev.github.io' || !event) return
     if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl || navigator.webdriver) return
 
     // A separate event per short link keeps the studio's page-view counter intact.
     const params = new URLSearchParams({
       e: 'true',
-      p: 'yt-starfield-' + route[1],
+      p: event,
       t: target.textContent.trim(),
-      q: 'utm_campaign=starfield-command&utm_source=youtube'
+      q: event.startsWith('yt-starfield-') ? 'utm_campaign=starfield-command&utm_source=youtube' : 'utm_campaign=eteru-vfx&utm_source=youtube'
     })
     fetch('https://sunnev.goatcounter.com/count?' + params, {
       method: 'GET', keepalive: true, mode: 'no-cors', redirect: 'error',
