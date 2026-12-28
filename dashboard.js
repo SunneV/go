@@ -1,8 +1,11 @@
-import {loadCounts} from './counts.js'
+import {loadCounts} from './counts.js?period=1'
+import {routes} from './routes.js'
 
 const labels={
   pl:{
     title:'Otwarcia linków',refresh:'Odśwież',language:'Język',catalog:'Katalog linków',
+    period:'Zakres czasu',periods:['Cały okres','Tydzień','Miesiąc','Rok'],
+    stale:'Nie udało się odświeżyć katalogu. Zostawiliśmy poprzednią listę.',
     name:'Nazwa',slug:'Krótki link',url:'Adres docelowy',count:'Otwarcia',category:'Kategoria',
     all:'Wszystkie',Games:'Gry',Effects:'Efekty',Scenes:'Sceny',Studio:'Studio',Code:'Kod',Other:'Inne',
     ranking:'Najczęściej otwierane',explore:'Odkryj Eteru',loading:'Pobieranie odczytów…',
@@ -17,6 +20,8 @@ const labels={
   },
   en:{
     title:'Link opens',refresh:'Refresh',language:'Language',catalog:'Link directory',
+    period:'Time range',periods:['All time','Past week','Past month','Past year'],
+    stale:'Could not refresh the directory. Showing the previous list.',
     name:'Name',slug:'Short link',url:'Destination',count:'Opens',category:'Category',
     all:'All',Games:'Games',Effects:'Effects',Scenes:'Scenes',Studio:'Studio',Code:'Code',Other:'Other',
     ranking:'Most opened',explore:'Explore Eteru',loading:'Reading counters…',
@@ -31,6 +36,8 @@ const labels={
   }
 }
 const categories=['all','Games','Effects','Scenes','Studio','Code','Other']
+const periods=['all','week','month','year']
+let catalog=routes,period='all',stale=false
 const sorts=['count-desc','count-asc','name-asc','name-desc','slug-asc','slug-desc']
 const $=id=>document.getElementById(id)
 const short=slug=>'https://sunnev.github.io/go/'+slug
@@ -151,6 +158,7 @@ function summary(){
   const display=readings.length?number.format(sum):'—'
   $('total').textContent=display
   $('total').classList.toggle('wide',display.length>7)
+  $('stale').hidden=!stale
   $('coverage').textContent=readings.length?t.coverage(readings.length,rows.length):loading?t.loading:t.missing
   const top=readings.filter(row=>row.count>0).sort((a,b)=>b.count-a.count).slice(0,4)
   $('ranking').textContent=top.length?t.ranking:t.explore
@@ -206,27 +214,38 @@ function localize(locale){
   document.title=t.title+' · Eteru VFX'
   for(const node of document.querySelectorAll('[data-i18n]'))node.textContent=t[node.dataset.i18n]
   for(const button of $('language').children)button.setAttribute('aria-pressed',String(button.lang===language))
-  for(const key of ['language','query','sort','close','refresh'])$(key).setAttribute('aria-label',t[key])
+  for(const key of ['language','query','sort','close','refresh','period'])$(key).setAttribute('aria-label',t[key])
   $('categories').setAttribute('aria-label',t.category)
   $('query').placeholder=t.query
+  $('period').replaceChildren(...periods.map((key,i)=>new Option(t.periods[i],key)))
+  $('period').value=period
   $('sort').replaceChildren(...sorts.map((key,i)=>new Option(t.sorts[i],key)))
   update(rows,true)
 }
 
-async function refresh(){
+async function refresh(checkCatalog=false){
   if(loading)return
   loading=true
-  $('refresh').disabled=true
+  $('period').disabled=$('refresh').disabled=true
   $('coverage').setAttribute('aria-busy','true')
   let first=true
   try{
-    rows=await loadCounts(next=>{update(next,first);first=false})
+    if(checkCatalog){
+      // A new Pages release may have added a link since this tab was opened.
+      try{
+        const published=await import('./routes.js?updated='+Math.floor(Date.now()/6000))
+        if(published.routes.length<catalog.length)throw Error('Stale catalog')
+        catalog=published.routes
+        stale=false
+      }catch{stale=true}
+    }
+    rows=await loadCounts(next=>{update(next,first);first=false},{list:catalog,period})
   }catch(error){
     console.error(error)
     rows=rows.map(row=>({...row,count:null}))
   }finally{
     loading=false
-    $('refresh').disabled=false
+    $('period').disabled=$('refresh').disabled=false
     update(rows,first)
     $('coverage').setAttribute('aria-busy','false')
   }
@@ -244,6 +263,7 @@ $('query').oninput=directory
 $('sort').onchange=event=>{sort=event.target.value;directory()}
 $('clear').onclick=()=>{category='all';$('query').value='';directory();$('query').focus()}
 $('close').onclick=()=>$('manual').close()
-$('refresh').onclick=refresh
+$('period').onchange=event=>{period=event.target.value;refresh()}
+$('refresh').onclick=()=>refresh(true)
 localize(language)
 refresh()

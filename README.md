@@ -17,9 +17,9 @@ The redirect sends a fixed label and campaign with no cookies, referrer or visit
 
 ## Public dashboard
 
-The [link dashboard](https://sunnev.github.io/go/) reads the public count of each event. No API credentials, channel inventory, scheduled posts or analytics exports ship with the dashboard. The Polish and English directory offers search, filters, sorting, one-click copying and direct navigation.
+The [link dashboard](https://sunnev.github.io/go/) reads the public count of each event. No API credentials, channel inventory, scheduled posts or analytics exports ship with the dashboard. The Polish and English directory offers search, filters, sorting, one-click copying and direct navigation. Its period selector applies to the total, ranking and each row. Refresh checks for new Social links and reads the selected period again.
 
-An explicit zero for a new event counts as zero. A dash marks an unavailable number. Totals only include available readings. [GoatCounter can cache a reading for up to four hours](https://www.goatcounter.com/help/visitor-counter). These are counted opens, not verified unique people.
+An explicit zero for a new event counts as zero. A dash marks an unavailable number. Totals only include available readings. [GoatCounter can cache a reading for up to four hours](https://www.goatcounter.com/help/visitor-counter). Each eligible open records a [session-independent event](https://www.goatcounter.com/help/js), so returning to a short link counts again. Privacy settings, blockers and service filtering can reduce the count.
 
 The Eteru emblem and Starfield illustration come from [Eteru VFX](https://github.com/SunneV/Eteru-ThreeJS-VFX). Nunito and Bree Serif are served locally with their licenses under `vendor/`.
 

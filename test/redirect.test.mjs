@@ -31,6 +31,8 @@ for (const {slug,event} of routes) {
     assert.equal(hit.origin,'https://sunnev.goatcounter.com')
     assert.equal(hit.searchParams.get('p'),event)
     assert.equal(hit.searchParams.get('e'),'true')
+    assert.equal(hit.searchParams.get('ns'),'true')
+    assert.ok(hit.searchParams.has('rnd'))
     assert.equal(hit.searchParams.has('q'),event.startsWith('yt-'))
     assert.equal(opts.credentials,'omit')
     assert.equal(opts.referrerPolicy,'no-referrer')

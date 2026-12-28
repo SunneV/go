@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#0b151f">
   <title>Otwarcia linków · Eteru VFX</title>
   <link rel="icon" href="./assets/dummy.svg">
-  <link rel="stylesheet" href="./dashboard.css">
-  <script type="module" src="./dashboard.js"></script>
+  <link rel="stylesheet" href="./dashboard.css?period=1">
+  <script type="module" src="./dashboard.js?period=1"></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,6 +29,7 @@
   <header class="mast">
     <div class="brand"><img src="./assets/dummy.svg" width="42" height="42" alt=""><b>Eteru<span>V F X</span></b></div>
     <div class="tools">
+      <select id="period" aria-label="Zakres czasu"></select>
       <div class="locale" role="group" aria-label="Język" id="language">
         <button type="button" lang="pl" aria-label="Polski" aria-pressed="true">PL</button>
         <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
@@ -40,6 +41,7 @@
   </header>
 
   <main>
+    <p id="stale" data-i18n="stale" role="status" hidden></p>
     <section class="summary" aria-labelledby="title">
       <div class="sky panel">
         <div class="scene" aria-hidden="true">

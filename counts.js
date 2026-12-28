@@ -14,11 +14,11 @@ export function parseCount(value) {
 
 // The public endpoint returns HTTP 404 with an explicit zero for unseen paths.
 // Network failures, service errors and non-JSON responses must stay unknown.
-async function read(row, get, stop) {
+async function read(row, get, stop, range) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), requestLimit)
   try {
-    const response = await get(base + encodeURIComponent(row.event) + '.json', {
+    const response = await get(base + encodeURIComponent(row.event) + '.json' + range, {
       mode: 'cors', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
       signal: controller.signal
     })
@@ -33,7 +33,9 @@ async function read(row, get, stop) {
   }
 }
 
-export async function loadCounts(onUpdate, {get = globalThis.fetch, list = routes} = {}) {
+export async function loadCounts(onUpdate, {get = globalThis.fetch, list = routes, period = 'all'} = {}) {
+  if (!['all', 'week', 'month', 'year'].includes(period)) throw Error('Unsupported period')
+  const range = period === 'all' ? '' : '?start=' + period
   const rows = list.map(row => ({...row, count: null}))
   onUpdate(rows)
   let next = 0, settled = 0, failures = 0, stopped = false
@@ -41,7 +43,7 @@ export async function loadCounts(onUpdate, {get = globalThis.fetch, list = route
   async function worker() {
     while (next < rows.length && !stopped && Date.now() < deadline) {
       const row = rows[next++]
-      row.count = await read(row, get, () => { stopped = true })
+      row.count = await read(row, get, () => { stopped = true }, range)
       if (row.count === null && ++failures >= 10 && failures > settled / 2) stopped = true
       settled++
       if (settled % parallel === 0) onUpdate(rows)

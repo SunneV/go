@@ -9,6 +9,8 @@ function openDestination() {
     // A separate event per short link keeps the studio's page-view counter intact.
     const params = new URLSearchParams({
       e: 'true',
+      ns: 'true', // Count another deliberate open in the same session.
+      rnd: String(Math.random()),
       p: event,
       t: target.textContent.trim()
     })

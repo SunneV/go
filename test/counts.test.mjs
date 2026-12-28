@@ -41,3 +41,18 @@ test('every destination has its own counter URL, including failures',async()=>{
   assert.equal(rows.filter(row=>row.count===null).length,1)
   assert.equal(rows.filter(row=>row.count===4).length,rows.length-1)
 })
+
+test('use the same reporting period for every link and keep the default all-time URL',async()=>{
+  const list = [{event:'go-vfx'},{event:'yt-starfield-rail'}]
+  for(const period of ['all','week','month','year']){
+    const seen = []
+    const get = async url=>{
+      seen.push(url)
+      return {status:200,json:async()=>({count:'2'})}
+    }
+    await loadCounts(()=>{},{get,list,period})
+    const range = period==='all'?'':'?start='+period
+    assert.deepEqual(seen,list.map(r=>'https://sunnev.goatcounter.com/counter/'+r.event+'.json'+range))
+  }
+  await assert.rejects(loadCounts(()=>{},{list,period:'week&other=1'}),/period/)
+})
