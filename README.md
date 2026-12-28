@@ -15,9 +15,17 @@ The video links record separate [GoatCounter events](https://www.goatcounter.com
 
 The redirect sends a fixed label and campaign with no cookies, referrer or visitor-supplied parameters. It skips counting on previews, local copies, automated browsers, Do Not Track and Global Privacy Control. Blocking the counter does not block the game.
 
+## Where a link was opened
+
+Put the letter of the service in front of the short name: `/go/x/fly` on X, `/go/y/fly` on YouTube, `/go/t/fly` on TikTok. All of them open the page of `/go/fly`. Each open adds one to the link (`yt-starfield-fly`), to the link on that service (`y-fly`) and to the service (`y-all`). `sources.js` lists the services. `npm run build` writes the pages for every route.
+
+## Preview cards
+
+A link pasted on X, Discord or in a chat shows a card: `cards/<slug>.jpg`, 1200x630, with the name and one line about it. A link without a picture of its own shows the card of its category, `cards/_effects.jpg`. The text comes from `link-policy.json`.
+
 ## Public dashboard
 
-The [link dashboard](https://sunnev.github.io/go/) reads the public count of each event. No API credentials, channel inventory, scheduled posts or analytics exports ship with the dashboard. The Polish and English directory offers search, filters, sorting, one-click copying and direct navigation. Its period selector applies to the total, ranking and each row. Refresh checks for new Social links and reads the selected period again.
+The [link dashboard](https://sunnev.github.io/go/) reads the public count of each event. No API credentials, channel inventory, scheduled posts or analytics exports ship with the dashboard. The Polish and English directory offers search, filters, sorting, one-click copying and direct navigation. The buttons X, YouTube and TikTok show the opens from each service; choosing one also changes the links to copy. The period selector applies to the total, ranking and each row. Refresh checks for new Social links and reads the selected period again.
 
 An explicit zero for a new event counts as zero. A dash marks an unavailable number. Totals only include available readings. [GoatCounter can cache a reading for up to four hours](https://www.goatcounter.com/help/visitor-counter). Each eligible open records a [session-independent event](https://www.goatcounter.com/help/js), so returning to a short link counts again. Privacy settings, blockers and service filtering can reduce the count.
 

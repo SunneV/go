@@ -1,9 +1,11 @@
 import {loadCounts} from './counts.js?period=1'
 import {routes} from './routes.js'
+import {sources} from './sources.js'
 
 const labels={
   pl:{
     title:'Otwarcia linków',refresh:'Odśwież',language:'Język',catalog:'Katalog linków',
+    source:'Skąd',everywhere:'Wszystkie',
     period:'Zakres czasu',periods:['Cały okres','Tydzień','Miesiąc','Rok'],
     stale:'Nie udało się odświeżyć katalogu. Zostawiliśmy poprzednią listę.',
     name:'Nazwa',slug:'Krótki link',url:'Adres docelowy',count:'Otwarcia',category:'Kategoria',
@@ -14,12 +16,13 @@ const labels={
     query:'Szukaj nazwy lub adresu',clear:'Wyczyść filtry',empty:'Nie znaleziono pasujących linków.',
     sort:'Sortowanie',sorts:['Najwięcej otwarć','Najmniej otwarć','Nazwa A–Z','Nazwa Z–A','Krótki link A–Z','Krótki link Z–A'],
     copy:'Kopiuj krótki link',copied:'Skopiowano',manual:'Skopiuj zaznaczony link',close:'Zamknij',
-    about:'Suma obejmuje dostępne odczyty krótkich linków.',
+    about:'Suma obejmuje dostępne odczyty krótkich linków. /x/, /y/ i /t/ w adresie mówią, skąd przyszło otwarcie.',
     delay:'GoatCounter może aktualizować wyniki z opóźnieniem do 4 godzin.',
     legend:'Kreska oznacza brak odczytu. Kliknięcie nazwy otwiera cel bezpośrednio.'
   },
   en:{
     title:'Link opens',refresh:'Refresh',language:'Language',catalog:'Link directory',
+    source:'Opened from',everywhere:'All',
     period:'Time range',periods:['All time','Past week','Past month','Past year'],
     stale:'Could not refresh the directory. Showing the previous list.',
     name:'Name',slug:'Short link',url:'Destination',count:'Opens',category:'Category',
@@ -30,17 +33,20 @@ const labels={
     query:'Find a name or URL',clear:'Clear filters',empty:'No links match your search.',
     sort:'Sort by',sorts:['Most opens','Fewest opens','Name A–Z','Name Z–A','Short link A–Z','Short link Z–A'],
     copy:'Copy short link',copied:'Copied',manual:'Copy the selected link',close:'Close',
-    about:'Only available short-link counts are included in the total.',
+    about:'Only available short-link counts are included in the total. /x/, /y/ and /t/ in a link tell where it was opened.',
     delay:'GoatCounter updates may be delayed by up to 4 hours.',
     legend:'A dash means no reading. Click a name to open the destination directly.'
   }
 }
 const categories=['all','Games','Effects','Scenes','Studio','Code','Other']
 const periods=['all','week','month','year']
-let catalog=routes,period='all',stale=false
+let catalog=routes,period='all',source='',stale=false
 const sorts=['count-desc','count-asc','name-asc','name-desc','slug-asc','slug-desc']
 const $=id=>document.getElementById(id)
-const short=slug=>'https://sunnev.github.io/go/'+slug
+const path=slug=>source?source+'/'+slug:slug
+const short=slug=>'https://sunnev.github.io/go/'+path(slug)
+const counted=list=>source?list.map(row=>({...row,event:source+'-'+row.slug})):list
+const totals=Object.fromEntries(Object.keys(sources).map(key=>[key,null]))
 const known=row=>Number.isSafeInteger(row.count)&&row.count>=0
 const nodes=new Map()
 let rows=[],category='all',sort='count-desc',loading=false,language='pl',t,number,collator,notice
@@ -72,7 +78,7 @@ async function copy(slug){
   try{
     await navigator.clipboard.writeText(url)
     clearTimeout(notice)
-    $('toast').textContent=t.copied+' · /'+slug
+    $('toast').textContent=t.copied+' · /'+path(slug)
     notice=setTimeout(()=>$('toast').textContent='',2400)
   }catch{
     $('fallback').value=url
@@ -93,7 +99,7 @@ function createRow(row){
   button.className='copy'
   button.title=hint
   button.setAttribute('aria-label',hint)
-  button.append(el('span','/go/'+row.slug),icon('copy-icon'))
+  button.append(el('span','/go/'+path(row.slug)),icon('copy-icon'))
   button.onclick=()=>copy(row.slug)
   const target=direct(row)
   target.className='destination'
@@ -153,7 +159,20 @@ function filters(){
   }))
 }
 
+function origins(){
+  $('sources').replaceChildren(...['',...Object.keys(sources)].map(key=>{
+    const button=el('button',key?sources[key].name:t.everywhere)
+    button.type='button'
+    button.disabled=loading
+    button.setAttribute('aria-pressed',String(source===key))
+    if(key)button.append(el('b',totals[key]===null?'—':number.format(totals[key])))
+    button.onclick=()=>{if(source===key)return;source=key;refresh()}
+    return button
+  }))
+}
+
 function summary(){
+  origins()
   const readings=rows.filter(known),sum=readings.reduce((n,row)=>n+row.count,0)
   const display=readings.length?number.format(sum):'—'
   $('total').textContent=display
@@ -216,6 +235,7 @@ function localize(locale){
   for(const button of $('language').children)button.setAttribute('aria-pressed',String(button.lang===language))
   for(const key of ['language','query','sort','close','refresh','period'])$(key).setAttribute('aria-label',t[key])
   $('categories').setAttribute('aria-label',t.category)
+  $('sources').setAttribute('aria-label',t.source)
   $('query').placeholder=t.query
   $('period').replaceChildren(...periods.map((key,i)=>new Option(t.periods[i],key)))
   $('period').value=period
@@ -239,7 +259,10 @@ async function refresh(checkCatalog=false){
         stale=false
       }catch{stale=true}
     }
-    rows=await loadCounts(next=>{update(next,first);first=false},{list:catalog,period})
+    // The three totals first: they answer the question where people come from.
+    const keys=Object.keys(sources),sums=await loadCounts(()=>{},{list:keys.map(key=>({event:key+'-all'})),period})
+    keys.forEach((key,i)=>{totals[key]=sums[i].count})
+    rows=await loadCounts(next=>{update(next,first);first=false},{list:counted(catalog),period})
   }catch(error){
     console.error(error)
     rows=rows.map(row=>({...row,count:null}))

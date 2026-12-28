@@ -63,6 +63,10 @@ a:hover,button:not(:disabled):hover{color:var(--gold)}
 .sky h1{font-size:clamp(1.6rem,2.5vw,2.25rem)}
 #total{width:max-content;max-width:100%;margin:.65rem 0 1.25rem;color:var(--gold);font:800 clamp(3.1rem,5.2vw,4.7rem)/1.06 Nunito,sans-serif;letter-spacing:-.042em;text-shadow:0 4px 16px #0b111cbd}
 #total.wide{font-size:clamp(2rem,4vw,3.8rem)}
+#sources{display:flex;flex-wrap:wrap;gap:.35rem;margin:-.45rem 0 1rem}
+#sources button{height:2.2rem;padding:0 .62rem;gap:.42rem;border:1px solid var(--line);border-radius:7px;background:#0b1626d9;color:var(--soft);font-size:.88rem}
+#sources b{color:var(--blue);font-weight:900}
+#sources [aria-pressed=true]{background:#3a3428;border-color:#ffc16f73;color:var(--gold)}
 #coverage{width:fit-content;max-width:68%;font-size:.98rem;line-height:1.35;color:#e3edf6;text-shadow:0 1px 5px #090f19}
 .scene{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .scene::before{content:"";position:absolute;inset:0;opacity:.63;

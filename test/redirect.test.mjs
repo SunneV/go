@@ -4,17 +4,18 @@ import {readFileSync as file} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 
 import {routes} from '../routes.js'
+import {sources} from '../sources.js'
 const lookup = new Map(routes.map(r=>[r.slug,r]))
 const code=file('go.js','utf8')
-function follow(slug, overrides={},origin='https://sunnev.github.io',blocked=false) {
+function follow(slug, overrides={},origin='https://sunnev.github.io',blocked=false,from='') {
   const calls=[],visits=[]
-  const page=file(slug+'/index.html','utf8')
-  const [,url,event,textContent]=page.match(/id="target" href="([^"]+)" data-event="([^"]+)">([^<]+)</)
+  const page=file((from&&from+'/')+slug+'/index.html','utf8')
+  const [,,source,url,event,textContent]=page.match(/id="target"( data-source="([^"]+)")? href="([^"]+)" data-event="([^"]+)">([^<]+)</)
   const href=url.replaceAll('&amp;','&')
   assert.ok(page.includes('url='+url+'"'))
   runInNewContext(code, {
-    document:{getElementById:()=>({href,textContent,dataset:{event}})}, navigator:overrides, URLSearchParams,
-    location:{origin,pathname:'/go/'+slug+'/',search:'?target=https://invalid.example/',hash:'#test',replace:u=>visits.push(u)},
+    document:{getElementById:()=>({href,textContent,dataset:{event,source}})}, navigator:overrides, URLSearchParams,
+    location:{origin,pathname:'/go/'+(from&&from+'/')+slug+'/',search:'?target=https://invalid.example/',hash:'#test',replace:u=>visits.push(u)},
     fetch:(url,opts)=>{
       calls.push({url,opts})
       return blocked?Promise.reject(new Error('blocked')):Promise.resolve()
@@ -39,6 +40,14 @@ for (const {slug,event} of routes) {
     assert.equal(opts.keepalive,true)
     assert.ok(!url.includes('invalid.example'))
     assert.equal(follow(slug,{},undefined,true).length,1)
+  })
+  test(slug+' counts the service it was opened from',()=>{
+    for (const [from,{utm}] of Object.entries(sources)) {
+      const hits=follow(slug,{},undefined,false,from).map(({url})=>new URL(url).searchParams)
+      assert.deepEqual(hits.map(h=>h.get('p')),[event,from+'-'+slug,from+'-all'])
+      assert.ok(hits.every(h=>new URLSearchParams(h.get('q')).get('utm_source')===utm))
+      assert.equal(follow(slug,{doNotTrack:'1'},undefined,false,from).length,0)
+    }
   })
   test(slug+' works without a counter when privacy controls apply',()=>{
     for (const flags of [{doNotTrack:'1'},{globalPrivacyControl:true},{webdriver:true}]) {

@@ -7,8 +7,21 @@
     "Code",
     "Other"
   ],
+  "about": {
+    "Games": "Free game. Play it in your browser, nothing to install.",
+    "Effects": "Free effect for your game. See it live in your browser.",
+    "Scenes": "Watch it live in your browser. Free and open source.",
+    "Studio": "More than 5,000 free effects for games, live in your browser.",
+    "Code": "Free and open source. Take it, change it, use it in your game.",
+    "Other": "Eteru VFX: free effects for games, live in your browser."
+  },
   "reserved": [
+    "cards",
     "assets",
+    "x",
+    "y",
+    "t",
+    "all",
     "test",
     "vendor",
     "node_modules",
