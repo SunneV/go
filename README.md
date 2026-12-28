@@ -14,3 +14,11 @@ GitHub Pages serves the repository root. Each directory has a static link, a tim
 The video links record separate [GoatCounter events](https://www.goatcounter.com/help/pixel). They measure opens of these URLs, including copied links. They cannot establish who watched the video or played the game. The directory uses direct links to avoid counting its traffic as video opens.
 
 The redirect sends a fixed label and campaign with no cookies, referrer or visitor-supplied parameters. It skips counting on previews, local copies, automated browsers, Do Not Track and Global Privacy Control. Blocking the counter does not block the game.
+
+## Public dashboard
+
+The [link dashboard](https://sunnev.github.io/go/) reads the public count of each event. No API credentials, channel inventory, scheduled posts or analytics exports ship with the dashboard. The Polish and English directory offers search, filters, sorting, one-click copying and direct navigation.
+
+An explicit zero for a new event counts as zero. A dash marks an unavailable number. Totals only include available readings. [GoatCounter can cache a reading for up to four hours](https://www.goatcounter.com/help/visitor-counter). These are counted opens, not verified unique people.
+
+The Eteru emblem and Starfield illustration come from [Eteru VFX](https://github.com/SunneV/Eteru-ThreeJS-VFX). Nunito and Bree Serif are served locally with their licenses under `vendor/`.

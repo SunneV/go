@@ -1,25 +1,124 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#080f18">
-  <title>Starfield Command · Eteru</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0b151f">
+  <title>Otwarcia linków · Eteru VFX</title>
+  <link rel="icon" href="./assets/dummy.svg">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./dashboard.js"></script>
 </head>
 <body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="refresh-icon" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 13a8 8 0 0 0 15.1 3M4.6 8.3A8 8 0 0 1 19.8 11"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.4"/><path d="M15.5 5V4.5A1.5 1.5 0 0 0 14 3H5.5A1.5 1.5 0 0 0 4 4.5v10A1.5 1.5 0 0 0 5.5 16"/></symbol>
+    <symbol id="external-icon" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M13 4h7v7M20 4 9 15"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="Games" viewBox="0 0 24 24"><path d="M8 6h8q3.5 0 4.3 4l1.1 6.2c.4 3-2.1 3.8-3.8 2L15.3 16H8.7l-2.3 2.2c-1.7 1.8-4.2 1-3.8-2L3.7 10Q4.5 6 8 6ZM6 11h4m-2-2v4m7-1h.1m2.4-2h.1"/></symbol>
+    <symbol id="Effects" viewBox="0 0 24 24"><path d="M11 3c1.1 6.3 2 7.7 8 9-6 1.3-7 2.7-8 9-1.1-6.3-2-7.7-8-9 6-1.3 7-2.7 8-9ZM19 2v5m-2.5-2.5h5"/></symbol>
+    <symbol id="Scenes" viewBox="0 0 24 24"><path d="m2 19 7-12 5 8 3-5 5 9ZM6.5 11.5l2.5 1 2.5-1"/><circle cx="16" cy="5.5" r="1.7"/></symbol>
+    <symbol id="Studio" viewBox="0 0 24 24"><path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="Code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="Other" viewBox="0 0 24 24"><path d="m10 14 4-4M8 11l-2 2a4 4 0 0 0 5.7 5.7l2-2m-3.4-9.4 2-2A4 4 0 0 1 18 11l-2 2"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="brand"><img src="./assets/dummy.svg" width="42" height="42" alt=""><b>Eteru<span>V F X</span></b></div>
+    <div class="tools">
+      <div class="locale" role="group" aria-label="Język" id="language">
+        <button type="button" lang="pl" aria-label="Polski" aria-pressed="true">PL</button>
+        <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button class="gold" type="button" id="refresh">
+        <svg aria-hidden="true"><use href="#refresh-icon"/></svg><span data-i18n="refresh">Odśwież</span>
+      </button>
+    </div>
+  </header>
+
   <main>
-    <p>ETERU VFX</p>
-    <h1>Starfield Command</h1>
-    <nav aria-label="Games and effects">
-      <a href="https://sunnev.github.io/Eteru-ThreeJS-VFX/?games=1"><strong>Eteru Game</strong><span>Choose between Survival and Starfield Command.</span></a>
-      <a href="https://sunnev.github.io/Eteru-ThreeJS-VFX/?starfield=1"><strong>Starfield Command</strong><span>Take command of the Shrike.</span></a>
-      <a href="https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=5017"><strong>Ion Honeycomb</strong><span>Watch a shield absorb an impact.</span></a>
-      <a href="https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=5041"><strong>Rail Needle</strong><span>Inspect the railgun in Eteru VFX.</span></a>
-    </nav>
+    <section class="summary" aria-labelledby="title">
+      <div class="sky panel">
+        <div class="scene" aria-hidden="true">
+          <svg viewBox="0 0 460 260" preserveAspectRatio="xMaxYMid slice">
+            <defs>
+              <radialGradient id="sunset" cx=".28" cy=".24" r=".78">
+                <stop stop-color="#ffe4aa"/><stop offset=".37" stop-color="#d89a57"/>
+                <stop offset=".66" stop-color="#955341"/><stop offset=".88" stop-color="#442e36"/><stop offset="1" stop-color="#101829"/>
+              </radialGradient>
+              <linearGradient id="dust">
+                <stop stop-color="#eaba8c" stop-opacity=".14"/><stop offset=".28" stop-color="#ffdfae"/>
+                <stop offset=".65" stop-color="#dda576"/><stop offset="1" stop-color="#936071" stop-opacity=".32"/>
+              </linearGradient>
+              <clipPath id="globe"><circle r="88"/></clipPath>
+            </defs>
+            <g transform="translate(356 46) rotate(-23)">
+              <g stroke="url(#dust)" fill="none">
+                <ellipse rx="159" ry="33" stroke-width="9" opacity=".58"/>
+                <ellipse rx="174" ry="38" stroke-width="2"/><ellipse rx="182" ry="42"/>
+              </g>
+              <circle r="88" fill="url(#sunset)" stroke="#fdd5a588" stroke-width="1.5"/>
+              <g clip-path="url(#globe)" fill="none">
+                <path d="M-89-43Q-9 2 91-50M-99-9Q-14 40 95-14" stroke="#f9bd86" opacity=".25" stroke-width="8"/>
+                <path d="M-87-32Q-17 8 91-39M-99-18Q-19 27 95-24M-89 16Q-12 58 100 8" stroke="#572c34" opacity=".24" stroke-width="3"/>
+              </g>
+              <g fill="none" stroke="url(#dust)">
+                <path d="M-159 0a159 33 0 0 0 318 0" opacity=".85" stroke-width="9"/>
+                <path d="M-165 0a165 35 0 0 0 330 0M-182 0a182 42 0 0 0 364 0"/>
+                <path d="M-174 0a174 38 0 0 0 348 0" stroke-width="2.3"/>
+              </g>
+            </g>
+          </svg>
+          <img src="./assets/stills/studio/starfield.webp" alt="">
+        </div>
+        <h1 id="title" data-i18n="title">Otwarcia linków</h1>
+        <strong id="total">—</strong>
+        <p id="coverage" role="status">Pobieranie odczytów…</p>
+        <p id="delay" data-i18n="delay"></p>
+      </div>
+      <section class="chart panel" aria-labelledby="ranking">
+        <h2 id="ranking">Najczęściej otwierane</h2>
+        <ol id="leaders"></ol>
+      </section>
+    </section>
+
+    <section class="directory panel" aria-labelledby="catalog">
+      <header class="catalog-head">
+        <h2 id="catalog"><span data-i18n="catalog">Katalog linków</span> <small id="matches"></small></h2>
+        <label class="search">
+          <svg aria-hidden="true"><use href="#search-icon"/></svg>
+          <input id="query" type="search" placeholder="Szukaj nazwy lub adresu" aria-label="Szukaj nazwy lub adresu" autocomplete="off">
+        </label>
+      </header>
+      <div class="filters">
+        <div id="categories" role="group" aria-label="Kategoria"></div>
+        <select id="sort" aria-label="Sortowanie"></select>
+      </div>
+      <table>
+        <thead><tr>
+          <th scope="col" data-sort="name"><button type="button"><span data-i18n="name">Nazwa</span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></button></th>
+          <th scope="col" data-sort="slug"><button type="button"><span data-i18n="slug">Krótki link</span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></button></th>
+          <th scope="col" data-i18n="url">Adres docelowy</th>
+          <th scope="col" data-sort="count" aria-sort="descending"><button type="button"><span data-i18n="count">Otwarcia</span><svg aria-hidden="true"><use href="#arrow-icon"/></svg></button></th>
+        </tr></thead>
+        <tbody id="links"></tbody>
+      </table>
+      <div class="nothing" hidden>
+        <p id="empty"></p>
+        <button id="clear" type="button" data-i18n="clear">Wyczyść filtry</button>
+      </div>
+    </section>
+    <footer><p data-i18n="about"></p><p data-i18n="legend"></p></footer>
+    <noscript>Włącz JavaScript, aby zobaczyć liczniki. Enable JavaScript to see the counters.</noscript>
   </main>
+  <div id="toast" role="status"></div>
+  <dialog id="manual" aria-labelledby="copy-title">
+    <button id="close" type="button" aria-label="Zamknij"><svg aria-hidden="true"><use href="#close-icon"/></svg></button>
+    <h2 id="copy-title" data-i18n="manual">Skopiuj zaznaczony link</h2>
+    <input id="fallback" readonly aria-labelledby="copy-title">
+  </dialog>
 </body>
 </html>
