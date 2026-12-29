@@ -19,8 +19,10 @@ function openDestination() {
         t: target.textContent.trim()
       })
       if (from) params.set('q', 'utm_campaign='+campaign+'&utm_source='+from)
+      // A no-cors request has to follow redirects. With any other setting the browser
+      // refuses it before it is sent, and nothing is ever counted.
       fetch('https://sunnev.goatcounter.com/count?' + params, {
-        method: 'GET', keepalive: true, mode: 'no-cors', redirect: 'error',
+        method: 'GET', keepalive: true, mode: 'no-cors',
         cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
       }).catch(() => {})
     }

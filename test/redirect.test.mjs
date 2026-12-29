@@ -38,6 +38,8 @@ for (const {slug,event} of routes) {
     assert.equal(opts.credentials,'omit')
     assert.equal(opts.referrerPolicy,'no-referrer')
     assert.equal(opts.keepalive,true)
+    // Browsers refuse a no-cors request with any other redirect mode.
+    assert.equal(new Request(url,opts).redirect,'follow')
     assert.ok(!url.includes('invalid.example'))
     assert.equal(follow(slug,{},undefined,true).length,1)
   })

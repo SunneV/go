@@ -17,7 +17,7 @@ const labels={
     sort:'Sortowanie',sorts:['Najwięcej otwarć','Najmniej otwarć','Nazwa A–Z','Nazwa Z–A','Krótki link A–Z','Krótki link Z–A'],
     copy:'Kopiuj krótki link',copied:'Skopiowano',manual:'Skopiuj zaznaczony link',close:'Zamknij',
     about:'Suma obejmuje dostępne odczyty krótkich linków. /x/, /y/ i /t/ w adresie mówią, skąd przyszło otwarcie.',
-    delay:'GoatCounter może aktualizować wyniki z opóźnieniem do 4 godzin.',
+    delay:'Otwarcia są liczone od 29.12.2026. GoatCounter może pokazać je z opóźnieniem do 4 godzin.',
     legend:'Kreska oznacza brak odczytu. Kliknięcie nazwy otwiera cel bezpośrednio.'
   },
   en:{
@@ -34,7 +34,7 @@ const labels={
     sort:'Sort by',sorts:['Most opens','Fewest opens','Name A–Z','Name Z–A','Short link A–Z','Short link Z–A'],
     copy:'Copy short link',copied:'Copied',manual:'Copy the selected link',close:'Close',
     about:'Only available short-link counts are included in the total. /x/, /y/ and /t/ in a link tell where it was opened.',
-    delay:'GoatCounter updates may be delayed by up to 4 hours.',
+    delay:'Opens are counted since 29 December 2026. GoatCounter may show them up to 4 hours late.',
     legend:'A dash means no reading. Click a name to open the destination directly.'
   }
 }
