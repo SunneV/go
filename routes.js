@@ -110,5 +110,6 @@ export const routes = [
   {"slug":"953","label":"Rain of a Thousand Swords","category":"Effects","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=953","event":"yt-vfx-953"},
   {"slug":"963","label":"Dragon Apocalypse","category":"Effects","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=963","event":"yt-vfx-963"},
   {"slug":"vfx","label":"Eteru VFX","category":"Studio","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/","event":"go-vfx"},
-  {"slug":"code","label":"Eteru VFX on GitHub","category":"Code","url":"https://github.com/SunneV/Eteru-ThreeJS-VFX","event":"go-code"}
+  {"slug":"code","label":"Eteru VFX on GitHub","category":"Code","url":"https://github.com/SunneV/Eteru-ThreeJS-VFX","event":"go-code"},
+  {"slug":"5065","label":"Storm Dragon","category":"Effects","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=5065","event":"go-5065"}
 ]
