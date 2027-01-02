@@ -111,5 +111,6 @@ export const routes = [
   {"slug":"963","label":"Dragon Apocalypse","category":"Effects","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=963","event":"yt-vfx-963"},
   {"slug":"vfx","label":"Eteru VFX","category":"Studio","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/","event":"go-vfx"},
   {"slug":"code","label":"Eteru VFX on GitHub","category":"Code","url":"https://github.com/SunneV/Eteru-ThreeJS-VFX","event":"go-code"},
-  {"slug":"5065","label":"Storm Dragon","category":"Effects","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=5065","event":"go-5065"}
+  {"slug":"5065","label":"Storm Dragon","category":"Effects","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/?fx=5065","event":"go-5065"},
+  {"slug":"summons","label":"Duel of the Summons","category":"Scenes","url":"https://sunnev.github.io/Eteru-ThreeJS-VFX/?scene=duel-of-the-summons","event":"go-summons"}
 ]
